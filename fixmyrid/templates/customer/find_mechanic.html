@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Find Mechanic - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'customer/_sidebar.html' with active='find_mechanic' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-1">Find a Nearby Mechanic</h4>
+        <p class="text-muted mb-4">Tell us your location, vehicle and problem — we'll match you with verified mechanics nearby.</p>
+
+        <div class="card card-soft p-4">
+          <form method="post">
+            {% csrf_token %}
+
+            <h6 class="text-uppercase small fw-bold text-muted mb-3"><i class="bi bi-geo-alt me-1"></i>1. Your Location</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-8">
+                <input type="text" id="id_location" name="location" class="form-control" placeholder="Enter address or use current location" required>
+              </div>
+              <div class="col-md-4">
+                <button type="button" id="use-current-location" class="btn btn-outline-brand w-100">
+                  <i class="bi bi-geo-alt-fill me-1"></i> Use current location
+                </button>
+              </div>
+              <input type="hidden" id="id_latitude" name="latitude">
+              <input type="hidden" id="id_longitude" name="longitude">
+              <div class="col-md-4">
+                <label class="form-label small text-muted">Search radius (km)</label>
+                <input type="number" name="radius_km" value="10" min="1" max="50" class="form-control">
+              </div>
+            </div>
+
+            <h6 class="text-uppercase small fw-bold text-muted mb-3"><i class="bi bi-car-front me-1"></i>2. Select Vehicle</h6>
+            {% if vehicles %}
+            <div class="row g-3 mb-4">
+              {% for v in vehicles %}
+              <div class="col-md-4">
+                <input type="radio" class="btn-check" name="vehicle" value="{{ v.id }}" id="veh{{ v.id }}" {% if forloop.first %}checked{% endif %} required>
+                <label class="btn btn-outline-secondary w-100 text-start p-3" for="veh{{ v.id }}">
+                  <i class="bi bi-car-front-fill me-1"></i> <strong>{{ v.brand }} {{ v.model }}</strong><br>
+                  <small class="text-muted">{{ v.get_vehicle_type_display }} • {{ v.registration_number }}</small>
+                </label>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning rounded-brand">
+              You haven't added a vehicle yet. <a href="{% url 'customer:add_vehicle' %}?next={% url 'customer:find_mechanic' %}">Add a vehicle first</a>.
+            </div>
+            {% endif %}
+
+            <h6 class="text-uppercase small fw-bold text-muted mb-3 mt-2"><i class="bi bi-exclamation-circle me-1"></i>3. What's the Problem?</h6>
+            <div class="row g-3 mb-4">
+              {% for p in problems %}
+              <div class="col-6 col-md-3">
+                <input type="radio" class="btn-check" name="problem" value="{{ p.id }}" id="prob{{ p.id }}" {% if forloop.first %}checked{% endif %} required>
+                <label class="btn btn-outline-secondary w-100 text-center p-3" for="prob{{ p.id }}">
+                  <i class="bi {{ p.icon }} d-block mb-1 fs-5"></i>
+                  <small>{{ p.name }}</small>
+                </label>
+              </div>
+              {% empty %}
+              <div class="col-12 text-muted">Problem categories not seeded yet. Run <code>python manage.py seed_data</code>.</div>
+              {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-brand btn-lg px-5" {% if not vehicles %}disabled{% endif %}>
+              <i class="bi bi-search me-1"></i> Search Mechanics
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

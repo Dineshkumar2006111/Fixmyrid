@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Add Vehicle - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card card-soft p-4">
+          <h4 class="fw-bold mb-4"><i class="bi bi-car-front me-2"></i>Add a Vehicle</h4>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+            <div class="mb-3">
+              <label class="form-label">Vehicle Type</label>
+              {{ form.vehicle_type }}
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Brand</label>
+                {{ form.brand }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Model</label>
+                {{ form.model }}
+              </div>
+            </div>
+            <div class="mb-3 mt-3">
+              <label class="form-label">Registration Number</label>
+              {{ form.registration_number }}
+            </div>
+            <button type="submit" class="btn btn-brand px-4 mt-2">Save Vehicle</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

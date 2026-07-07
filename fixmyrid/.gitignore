@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+db.sqlite3
+venv/
+env/
+.env
+staticfiles/
+media/documents/*
+media/profiles/*
+!media/documents/.gitkeep
+!media/profiles/.gitkeep

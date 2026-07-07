@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Register as Mechanic - FixMyRide{% endblock %}
+{% block content %}
+<div class="container auth-wrapper py-5">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-10">
+      <div class="card auth-card">
+        <div class="row g-0">
+          <div class="col-md-4 auth-side">
+            <i class="bi bi-tools" style="font-size: 3rem; color: var(--brand-primary);"></i>
+            <h3 class="fw-bold mt-3">Become a FixMyRide Mechanic</h3>
+            <p class="text-white-50">Get discovered by nearby customers, accept jobs on your schedule, and grow your business.</p>
+            <p class="small text-white-50 mb-0">
+              <i class="bi bi-info-circle me-1"></i> After registering, our admin team will verify your documents before you appear in customer search.
+            </p>
+            <p class="small text-white-50 mt-3 mb-0">Already registered?
+              <a href="{% url 'accounts:login' %}" class="text-white fw-bold">Login</a>
+            </p>
+          </div>
+          <div class="col-md-8">
+            <div class="p-4 p-md-5">
+              <h4 class="fw-bold mb-4">Mechanic Registration</h4>
+              <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Personal Details</h6>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">First Name</label>
+                    {{ form.first_name }}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Last Name</label>
+                    {{ form.last_name }}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<small class="text-danger">{{ form.username.errors|join:", " }}</small>{% endif %}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    {{ form.phone }}
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Email Address</label>
+                    {{ form.email }}
+                  </div>
+                </div>
+
+                <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">Shop & Expertise</h6>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Shop Name</label>
+                    {{ form.shop_name }}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Specialization</label>
+                    {{ form.specialization }}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Experience (years)</label>
+                    {{ form.experience }}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Upload Document (ID / Certificate)</label>
+                    {{ form.document }}
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Shop / Service Address</label>
+                    {{ form.address }}
+                  </div>
+                </div>
+
+                <h6 class="text-muted text-uppercase small fw-bold mb-3 mt-4">Set a Password</h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<small class="text-danger">{{ form.password1.errors|join:", " }}</small>{% endif %}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<small class="text-danger">{{ form.password2.errors|join:", " }}</small>{% endif %}
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100 py-2 mt-4">Submit for Verification</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

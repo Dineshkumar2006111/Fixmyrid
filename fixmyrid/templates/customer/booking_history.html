@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Booking History - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'customer/_sidebar.html' with active='booking_history' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-4">Booking History</h4>
+        <div class="card card-soft p-4">
+          {% if requests %}
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr class="text-muted small text-uppercase">
+                  <th>Mechanic</th>
+                  <th>Vehicle</th>
+                  <th>Problem</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for req in requests %}
+                <tr>
+                  <td>{{ req.mechanic.shop_name }}</td>
+                  <td>{{ req.vehicle.brand }} {{ req.vehicle.model }}</td>
+                  <td>{{ req.problem.name|default:"-" }}</td>
+                  <td>{{ req.booking_date|date:"d M Y, h:i A" }}</td>
+                  <td><span class="badge-status badge-status-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                  <td class="text-end">
+                    <a href="{% url 'bookings:booking_detail' req.pk %}" class="btn btn-sm btn-outline-brand">View</a>
+                    {% if req.status == 'completed' and not req.review %}
+                    <a href="{% url 'reviews:add_review' req.pk %}" class="btn btn-sm btn-brand">Rate</a>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            No bookings yet. <a href="{% url 'customer:find_mechanic' %}">Book your first mechanic</a>.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

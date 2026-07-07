@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Reports - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'admin_panel/_sidebar.html' with active='reports' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-4">Reports</h4>
+        <div class="row g-3">
+          <div class="col-md-3 col-6">
+            <div class="stat-card bg-grad-navy"><div class="stat-value">{{ total_bookings }}</div><small>Total Bookings</small></div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card bg-grad-green"><div class="stat-value">{{ completed }}</div><small>Completed</small></div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card bg-grad-orange"><div class="stat-value">{{ pending }}</div><small>Pending</small></div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card bg-grad-blue"><div class="stat-value">{{ cancelled }}</div><small>Cancelled</small></div>
+          </div>
+        </div>
+
+        <div class="card card-soft p-4 mt-4">
+          <h6 class="fw-bold mb-3">Booking Completion Rate</h6>
+          {% if total_bookings %}
+          <div class="status-track mb-2" style="height:16px;">
+            <div style="width: {% widthratio completed total_bookings 100 %}%;"></div>
+          </div>
+          <small class="text-muted">{{ completed }} of {{ total_bookings }} bookings completed successfully.</small>
+          {% else %}
+          <p class="text-muted mb-0">No data yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

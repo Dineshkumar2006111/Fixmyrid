@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Our Services - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Everything you need to get back on the road.</p>
+    </div>
+    <div class="row g-4 mb-5">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-soft h-100 p-4">
+          <div class="icon-box mb-3"><i class="bi {{ service.icon }}"></i></div>
+          <h5 class="fw-bold">{{ service.title }}</h5>
+          <p class="text-muted small">{{ service.description }}</p>
+          <p class="fw-bold mb-0" style="color: var(--brand-primary);">Starting ₹{{ service.base_price }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted">
+        No services listed yet. Run <code>python manage.py seed_data</code> to load sample services.
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mb-4">
+      <h4 class="fw-bold">Problems We Fix</h4>
+    </div>
+    <div class="row g-3">
+      {% for problem in problems %}
+      <div class="col-6 col-md-3">
+        <div class="card card-soft h-100 p-3 text-center">
+          <div class="icon-box mx-auto mb-2"><i class="bi {{ problem.icon }}"></i></div>
+          <small class="fw-semibold">{{ problem.name }}</small>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'accounts:register_customer' %}" class="btn btn-brand btn-lg px-4">Book a Mechanic Now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

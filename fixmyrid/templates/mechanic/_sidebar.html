@@ -1,0 +1,17 @@
+<div class="list-group sidebar-nav shadow-sm rounded-brand overflow-hidden">
+  <a href="{% url 'mechanic:dashboard' %}" class="list-group-item list-group-item-action {% if active == 'dashboard' %}active{% endif %}">
+    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+  </a>
+  <a href="{% url 'mechanic:my_jobs' %}" class="list-group-item list-group-item-action {% if active == 'my_jobs' %}active{% endif %}">
+    <i class="bi bi-briefcase me-2"></i>My Jobs
+  </a>
+  <a href="{% url 'mechanic:availability' %}" class="list-group-item list-group-item-action {% if active == 'availability' %}active{% endif %}">
+    <i class="bi bi-toggle-on me-2"></i>Availability
+  </a>
+  <a href="{% url 'mechanic:profile' %}" class="list-group-item list-group-item-action {% if active == 'profile' %}active{% endif %}">
+    <i class="bi bi-person me-2"></i>My Profile
+  </a>
+  <a href="{% url 'mechanic:reviews' %}" class="list-group-item list-group-item-action {% if active == 'reviews' %}active{% endif %}">
+    <i class="bi bi-star me-2"></i>Reviews
+  </a>
+</div>

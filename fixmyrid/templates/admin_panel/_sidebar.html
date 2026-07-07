@@ -1,0 +1,26 @@
+<div class="list-group sidebar-nav shadow-sm rounded-brand overflow-hidden">
+  <a href="{% url 'admin_panel:dashboard' %}" class="list-group-item list-group-item-action {% if active == 'dashboard' %}active{% endif %}">
+    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+  </a>
+  <a href="{% url 'admin_panel:mechanic_approval' %}" class="list-group-item list-group-item-action {% if active == 'mechanic_approval' %}active{% endif %}">
+    <i class="bi bi-patch-check me-2"></i>Mechanic Approval
+  </a>
+  <a href="{% url 'admin_panel:customer_management' %}" class="list-group-item list-group-item-action {% if active == 'customer_management' %}active{% endif %}">
+    <i class="bi bi-people me-2"></i>Customer Management
+  </a>
+  <a href="{% url 'admin_panel:bookings' %}" class="list-group-item list-group-item-action {% if active == 'bookings' %}active{% endif %}">
+    <i class="bi bi-calendar-check me-2"></i>Bookings
+  </a>
+  <a href="{% url 'admin_panel:complaints' %}" class="list-group-item list-group-item-action {% if active == 'complaints' %}active{% endif %}">
+    <i class="bi bi-flag me-2"></i>Complaints
+  </a>
+  <a href="{% url 'admin_panel:manage_services' %}" class="list-group-item list-group-item-action {% if active == 'manage_services' %}active{% endif %}">
+    <i class="bi bi-tools me-2"></i>Manage Services
+  </a>
+  <a href="{% url 'admin_panel:reports' %}" class="list-group-item list-group-item-action {% if active == 'reports' %}active{% endif %}">
+    <i class="bi bi-bar-chart me-2"></i>Reports
+  </a>
+  <a href="/django-admin/" class="list-group-item list-group-item-action">
+    <i class="bi bi-gear me-2"></i>Django Admin
+  </a>
+</div>

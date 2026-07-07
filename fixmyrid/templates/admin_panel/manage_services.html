@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Manage Services - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'admin_panel/_sidebar.html' with active='manage_services' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-4">Manage Services</h4>
+
+        <div class="card card-soft p-4 mb-4">
+          <h6 class="fw-bold mb-3">Services</h6>
+          {% if services %}
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead><tr class="text-muted small text-uppercase"><th>Title</th><th>Description</th><th>Base Price</th></tr></thead>
+              <tbody>
+                {% for s in services %}
+                <tr><td>{{ s.title }}</td><td class="small">{{ s.description|truncatewords:12 }}</td><td>₹{{ s.base_price }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0">No services yet. Run <code>python manage.py seed_data</code>, or add them via Django Admin.</p>
+          {% endif %}
+        </div>
+
+        <div class="card card-soft p-4">
+          <h6 class="fw-bold mb-3">Problem Categories</h6>
+          <div class="row g-3">
+            {% for p in problems %}
+            <div class="col-6 col-md-3">
+              <div class="card border p-3 text-center">
+                <i class="bi {{ p.icon }} fs-4 mb-1"></i>
+                <small class="fw-semibold">{{ p.name }}</small>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-muted mb-0">No problem categories yet.</p>
+            {% endfor %}
+          </div>
+          <p class="small text-muted mt-3 mb-0">Add or edit services and problem categories from the <a href="/django-admin/">Django Admin</a> panel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

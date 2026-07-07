@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}FixMyRide - Roadside Mechanic Help On Demand{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="hero-badge mb-3"><i class="bi bi-lightning-charge-fill me-1"></i> On-Demand Roadside Help</span>
+        <h1 class="mt-3 mb-3">Stuck on the road? <br>Get a mechanic to you, fast.</h1>
+        <p class="lead mb-4">FixMyRide connects you with verified, nearby mechanics for bikes, cars and more —
+          book in a few taps and track your repair in real time.</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:register_customer' %}" class="btn btn-brand btn-lg px-4"><i class="bi bi-tools me-1"></i> Book a Mechanic</a>
+            <a href="{% url 'accounts:register_mechanic' %}" class="btn btn-outline-light btn-lg px-4">Join as Mechanic</a>
+          {% else %}
+            <a href="{% url 'customer:find_mechanic' %}" class="btn btn-brand btn-lg px-4"><i class="bi bi-tools me-1"></i> Find a Mechanic Now</a>
+          {% endif %}
+        </div>
+        <div class="row mt-5 g-3">
+          <div class="col-4">
+            <h3 class="fw-bold mb-0 text-white">2,500+</h3>
+            <small class="text-white-50">Verified Mechanics</small>
+          </div>
+          <div class="col-4">
+            <h3 class="fw-bold mb-0 text-white">15 min</h3>
+            <small class="text-white-50">Avg. Response Time</small>
+          </div>
+          <div class="col-4">
+            <h3 class="fw-bold mb-0 text-white">4.7★</h3>
+            <small class="text-white-50">Average Rating</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block text-center">
+        <i class="bi bi-cone-striped" style="font-size: 14rem; color: rgba(255,107,53,0.25);"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="py-5 mt-4">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">How FixMyRide Works</h2>
+      <p class="section-subtitle">From breakdown to back-on-the-road, in five simple steps.</p>
+    </div>
+    <div class="row g-4">
+      {% for step in "12345" %}
+      <div class="col-md-4 col-lg">
+        <div class="card card-soft h-100 p-4 text-center">
+          <div class="icon-box mx-auto mb-3">
+            {% if forloop.counter == 1 %}<i class="bi bi-geo-alt"></i>
+            {% elif forloop.counter == 2 %}<i class="bi bi-truck"></i>
+            {% elif forloop.counter == 3 %}<i class="bi bi-exclamation-circle"></i>
+            {% elif forloop.counter == 4 %}<i class="bi bi-check2-circle"></i>
+            {% else %}<i class="bi bi-star"></i>{% endif %}
+          </div>
+          <h6 class="fw-bold">
+            {% if forloop.counter == 1 %}Share Location
+            {% elif forloop.counter == 2 %}Select Vehicle
+            {% elif forloop.counter == 3 %}Choose Problem
+            {% elif forloop.counter == 4 %}Mechanic Arrives
+            {% else %}Rate & Review{% endif %}
+          </h6>
+          <p class="small text-muted mb-0">
+            {% if forloop.counter == 1 %}We find verified mechanics near you.
+            {% elif forloop.counter == 2 %}Tell us what you're driving.
+            {% elif forloop.counter == 3 %}Pick what's wrong from our list.
+            {% elif forloop.counter == 4 %}Track them live until they reach you.
+            {% else %}Help others by rating your experience.{% endif %}
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Problem categories -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">What's the Problem?</h2>
+      <p class="section-subtitle">We cover all common vehicle issues, big or small.</p>
+    </div>
+    <div class="row g-3">
+      {% for problem in problems %}
+      <div class="col-6 col-md-3">
+        <div class="card card-soft h-100 p-3 text-center">
+          <div class="icon-box mx-auto mb-2"><i class="bi {{ problem.icon }}"></i></div>
+          <small class="fw-semibold">{{ problem.name }}</small>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted">
+        Problem categories will appear here once seeded. Run <code>python manage.py seed_data</code>.
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'services_page' %}" class="btn btn-outline-brand">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Roles -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card card-soft h-100 p-4">
+          <div class="icon-box mb-3"><i class="bi bi-person"></i></div>
+          <h4 class="fw-bold">I need a mechanic</h4>
+          <p class="text-muted">Book verified mechanics near you, track your request live and rate your experience.</p>
+          <a href="{% url 'accounts:register_customer' %}" class="btn btn-brand mt-2 align-self-start">Register as Customer</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card card-soft h-100 p-4">
+          <div class="icon-box mb-3"><i class="bi bi-tools"></i></div>
+          <h4 class="fw-bold">I am a mechanic</h4>
+          <p class="text-muted">Get new job requests nearby, go online/offline anytime, and grow your customer base.</p>
+          <a href="{% url 'accounts:register_mechanic' %}" class="btn btn-outline-brand mt-2 align-self-start">Register as Mechanic</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

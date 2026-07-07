@@ -1,0 +1,20 @@
+<div class="list-group sidebar-nav shadow-sm rounded-brand overflow-hidden">
+  <a href="{% url 'customer:dashboard' %}" class="list-group-item list-group-item-action {% if active == 'dashboard' %}active{% endif %}">
+    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+  </a>
+  <a href="{% url 'customer:find_mechanic' %}" class="list-group-item list-group-item-action {% if active == 'find_mechanic' %}active{% endif %}">
+    <i class="bi bi-search me-2"></i>Find Mechanic
+  </a>
+  <a href="{% url 'customer:booking_history' %}" class="list-group-item list-group-item-action {% if active == 'booking_history' %}active{% endif %}">
+    <i class="bi bi-clock-history me-2"></i>Booking History
+  </a>
+  <a href="{% url 'customer:profile' %}" class="list-group-item list-group-item-action {% if active == 'profile' %}active{% endif %}">
+    <i class="bi bi-person me-2"></i>Profile & Vehicles
+  </a>
+  <a href="{% url 'complaints:raise_complaint' %}" class="list-group-item list-group-item-action {% if active == 'complaint' %}active{% endif %}">
+    <i class="bi bi-flag me-2"></i>Raise Complaint
+  </a>
+  <a href="{% url 'complaints:my_complaints' %}" class="list-group-item list-group-item-action {% if active == 'my_complaints' %}active{% endif %}">
+    <i class="bi bi-list-check me-2"></i>My Complaints
+  </a>
+</div>

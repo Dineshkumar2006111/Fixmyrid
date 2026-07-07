@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Nearby Mechanics - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'customer/_sidebar.html' with active='find_mechanic' %}
+      </div>
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+          <div>
+            <h4 class="fw-bold mb-1">Mechanics Near You</h4>
+            <p class="text-muted mb-0 small">
+              <i class="bi bi-geo-alt me-1"></i>{{ location }} &middot;
+              <i class="bi bi-car-front ms-2 me-1"></i>{{ vehicle.brand }} {{ vehicle.model }} &middot;
+              <i class="bi bi-exclamation-circle ms-2 me-1"></i>{{ problem.name }} &middot;
+              within {{ radius_km }} km
+            </p>
+          </div>
+          <a href="{% url 'customer:find_mechanic' %}" class="btn btn-outline-brand btn-sm"><i class="bi bi-arrow-left me-1"></i>Edit Search</a>
+        </div>
+
+        {% if results %}
+        <div class="row g-3">
+          {% for r in results %}
+          <div class="col-12">
+            <div class="card card-soft p-3">
+              <div class="row align-items-center g-3">
+                <div class="col-md-1 col-3 text-center">
+                  <div class="mechanic-avatar mx-auto">{{ r.mechanic.user.first_name|slice:":1"|default:r.mechanic.user.username|slice:":1"|upper }}</div>
+                </div>
+                <div class="col-md-5 col-9">
+                  <h6 class="fw-bold mb-0">{{ r.mechanic.shop_name }}</h6>
+                  <small class="text-muted">{{ r.mechanic.user.get_full_name|default:r.mechanic.user.username }} • {{ r.mechanic.specialization }}</small>
+                  <div class="mt-1">
+                    <span class="rating-star"><i class="bi bi-star-fill"></i></span>
+                    <small class="fw-semibold">{{ r.mechanic.average_rating|default:"New" }}</small>
+                    <small class="text-muted">({{ r.mechanic.review_count }} reviews)</small>
+                    <small class="text-muted ms-2"><i class="bi bi-briefcase me-1"></i>{{ r.mechanic.experience }} yrs exp.</small>
+                  </div>
+                </div>
+                <div class="col-md-2 col-6">
+                  {% if r.distance %}
+                  <small class="text-muted d-block">Distance</small>
+                  <strong>{{ r.distance }} km</strong>
+                  {% else %}
+                  <small class="text-muted">Distance unknown</small>
+                  {% endif %}
+                </div>
+                <div class="col-md-2 col-6">
+                  {% if r.mechanic.status == 'online' %}
+                    <span class="badge-status badge-status-completed"><i class="bi bi-dot"></i>Available</span>
+                  {% elif r.mechanic.status == 'busy' %}
+                    <span class="badge-status badge-status-repairing"><i class="bi bi-dot"></i>Busy</span>
+                  {% else %}
+                    <span class="badge-status badge-status-cancelled"><i class="bi bi-dot"></i>Offline</span>
+                  {% endif %}
+                </div>
+                <div class="col-md-2 col-12 text-md-end">
+                  {% if r.mechanic.status == 'online' %}
+                    <a href="{% url 'bookings:book_mechanic' r.mechanic.id %}" class="btn btn-brand btn-sm w-100">Book Now</a>
+                  {% else %}
+                    <button class="btn btn-secondary btn-sm w-100" disabled>Unavailable</button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="card card-soft p-5 text-center">
+          <i class="bi bi-emoji-frown fs-1 text-muted mb-3"></i>
+          <h5 class="fw-bold">No verified mechanics found nearby</h5>
+          <p class="text-muted">Try increasing your search radius or check back later.</p>
+          <a href="{% url 'customer:find_mechanic' %}" class="btn btn-brand mx-auto px-4">Try Again</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

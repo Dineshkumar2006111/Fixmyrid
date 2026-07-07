@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Book Mechanic - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <h4 class="fw-bold mb-4">Confirm Your Booking</h4>
+        <div class="card card-soft p-4 mb-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="mechanic-avatar">{{ mechanic.user.first_name|slice:":1"|default:mechanic.user.username|slice:":1"|upper }}</div>
+            <div>
+              <h5 class="fw-bold mb-0">{{ mechanic.shop_name }}</h5>
+              <small class="text-muted">{{ mechanic.user.get_full_name|default:mechanic.user.username }} • {{ mechanic.specialization }}</small>
+              <div><span class="rating-star"><i class="bi bi-star-fill"></i></span> <small>{{ mechanic.average_rating|default:"New" }} ({{ mechanic.review_count }} reviews)</small></div>
+            </div>
+          </div>
+          <hr>
+          <div class="row g-3 small">
+            <div class="col-6"><span class="text-muted">Your Location</span><br><strong>{{ location }}</strong></div>
+            <div class="col-6"><span class="text-muted">Vehicle</span><br><strong>{{ vehicle.brand }} {{ vehicle.model }}</strong></div>
+            <div class="col-6"><span class="text-muted">Problem</span><br><strong>{{ problem.name }}</strong></div>
+            <div class="col-6"><span class="text-muted">Mechanic Address</span><br><strong>{{ mechanic.address }}</strong></div>
+          </div>
+        </div>
+
+        <div class="card card-soft p-4">
+          <form method="post">
+            {% csrf_token %}
+            <label class="form-label">Additional Details (optional)</label>
+            {{ form.description }}
+            <button type="submit" class="btn btn-brand w-100 py-2 mt-3">
+              <i class="bi bi-check2-circle me-1"></i> Confirm Booking
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

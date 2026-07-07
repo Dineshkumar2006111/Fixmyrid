@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'customer/_sidebar.html' with active='dashboard' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-1">Welcome back, {{ user.first_name|default:user.username }} 👋</h4>
+        <p class="text-muted mb-4">Here's a quick look at your FixMyRide activity.</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="stat-card bg-grad-orange">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-value">{{ active_count }}</div>
+                  <small>Active Requests</small>
+                </div>
+                <i class="bi bi-hourglass-split fs-3 opacity-75"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card bg-grad-green">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-value">{{ completed_count }}</div>
+                  <small>Completed Jobs</small>
+                </div>
+                <i class="bi bi-check2-circle fs-3 opacity-75"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card bg-grad-navy">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-value">{{ vehicles_count }}</div>
+                  <small>My Vehicles</small>
+                </div>
+                <i class="bi bi-car-front fs-3 opacity-75"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-soft p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h5 class="fw-bold mb-1"><i class="bi bi-lightning-charge-fill me-1" style="color: var(--brand-primary);"></i> Quick Book</h5>
+              <p class="text-muted mb-0 small">Broken down right now? Find a nearby mechanic in seconds.</p>
+            </div>
+            <a href="{% url 'customer:find_mechanic' %}" class="btn btn-brand px-4">Find Mechanic</a>
+          </div>
+        </div>
+
+        <div class="card card-soft p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Recent Requests</h5>
+            <a href="{% url 'customer:booking_history' %}" class="small">View all &rarr;</a>
+          </div>
+          {% if recent_requests %}
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr class="text-muted small text-uppercase">
+                  <th>Mechanic</th>
+                  <th>Problem</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for req in recent_requests %}
+                <tr>
+                  <td>{{ req.mechanic.shop_name }}</td>
+                  <td>{{ req.problem.name|default:"-" }}</td>
+                  <td>{{ req.booking_date|date:"d M, h:i A" }}</td>
+                  <td><span class="badge-status badge-status-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                  <td><a href="{% url 'bookings:booking_detail' req.pk %}" class="btn btn-sm btn-outline-brand">View</a></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-4 text-muted">
+            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+            No requests yet. <a href="{% url 'customer:find_mechanic' %}">Book your first mechanic</a>.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

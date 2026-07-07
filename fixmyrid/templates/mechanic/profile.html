@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Profile - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'mechanic/_sidebar.html' with active='profile' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-4">Manage Profile</h4>
+        <div class="card card-soft p-4">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Shop Name</label>
+                {{ form.shop_name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Specialization</label>
+                {{ form.specialization }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Experience (years)</label>
+                {{ form.experience }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Profile Photo</label>
+                {{ form.profile_photo }}
+              </div>
+              <div class="col-12">
+                <label class="form-label">Shop Address</label>
+                {{ form.address }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Latitude <small class="text-muted">(for nearby search)</small></label>
+                {{ form.latitude }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Longitude <small class="text-muted">(for nearby search)</small></label>
+                {{ form.longitude }}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-brand px-4 mt-3">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

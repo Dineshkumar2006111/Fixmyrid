@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Questions, feedback or partnership ideas — we'd love to hear from you.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card card-soft p-4 h-100">
+          <div class="d-flex align-items-start mb-4">
+            <div class="icon-box me-3"><i class="bi bi-telephone"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Phone</h6>
+              <p class="text-muted mb-0">+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-start mb-4">
+            <div class="icon-box me-3"><i class="bi bi-envelope"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Email</h6>
+              <p class="text-muted mb-0">support@fixmyrid.com</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-start">
+            <div class="icon-box me-3"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <h6 class="fw-bold mb-1">Office</h6>
+              <p class="text-muted mb-0">Madurai, Tamil Nadu, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card card-soft p-4">
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Subject</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-brand px-4">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

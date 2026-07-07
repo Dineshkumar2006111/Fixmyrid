@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}FAQs - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about FixMyRide.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="accordion" id="faqAccordion">
+
+          <div class="accordion-item mb-3 rounded-brand overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                How do I book a mechanic?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Register or log in as a customer, go to "Find Mechanic", share your location,
+                select your vehicle and describe the problem. We'll show you verified mechanics
+                nearby that you can book instantly.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item mb-3 rounded-brand overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Are all mechanics verified?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. Every mechanic uploads identity documents during registration, and our admin
+                team verifies them before they can appear in customer search results.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item mb-3 rounded-brand overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                How is the nearest mechanic chosen?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We use your shared location to calculate distance to all verified, online
+                mechanics and show you those within your selected radius (default 10 km), sorted
+                by distance.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item mb-3 rounded-brand overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Can I track my booking status?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. Every booking moves through clear stages — Pending, Accepted, On The Way,
+                Repairing, and Completed — visible on your booking details page.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item mb-3 rounded-brand overflow-hidden">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                What if I have a complaint about a mechanic?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                You can raise a complaint from your dashboard against any booking. Our admin team
+                reviews and resolves complaints promptly.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

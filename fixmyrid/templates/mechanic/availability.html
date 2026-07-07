@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Availability - FixMyRide{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        {% include 'mechanic/_sidebar.html' with active='availability' %}
+      </div>
+      <div class="col-lg-9">
+        <h4 class="fw-bold mb-4">Availability</h4>
+        <div class="card card-soft p-4">
+          <div class="text-center mb-4">
+            <div class="icon-box mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">
+              <i class="bi {% if profile.status == 'online' %}bi-toggle-on{% else %}bi-toggle-off{% endif %}"></i>
+            </div>
+            <h5 class="fw-bold">Currently: {{ profile.get_status_display }}</h5>
+            <p class="text-muted small">Set yourself Online to appear in customer searches, or Offline when you're done for the day.</p>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <label class="form-label">Update Status</label>
+            {{ form.status }}
+            <button type="submit" class="btn btn-brand w-100 mt-3">Update Availability</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

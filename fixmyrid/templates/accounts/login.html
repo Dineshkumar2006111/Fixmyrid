@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Login - FixMyRide{% endblock %}
+{% block content %}
+<div class="container auth-wrapper">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-9">
+      <div class="card auth-card">
+        <div class="row g-0">
+          <div class="col-md-5 auth-side">
+            <i class="bi bi-life-preserver" style="font-size: 3rem; color: var(--brand-primary);"></i>
+            <h3 class="fw-bold mt-3">Welcome Back</h3>
+            <p class="text-white-50">Log in to book a mechanic, manage your jobs, or oversee the platform.</p>
+            <p class="small text-white-50 mb-0">New here?
+              <a href="{% url 'accounts:register_choice' %}" class="text-white fw-bold">Create an account</a>
+            </p>
+          </div>
+          <div class="col-md-7">
+            <div class="p-4 p-md-5">
+              <h4 class="fw-bold mb-4">Login to your account</h4>
+              <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                  <label class="form-label">Username</label>
+                  <input type="text" name="username" class="form-control" placeholder="Enter your username" required autofocus>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-brand w-100 py-2 mt-2">Login</button>
+              </form>
+              <hr class="my-4">
+              <p class="text-center small text-muted mb-0">
+                <i class="bi bi-shield-lock me-1"></i> Admins can also log in here using their admin credentials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
